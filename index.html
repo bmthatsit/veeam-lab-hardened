@@ -144,16 +144,18 @@ code{background:#f1f1f1;padding:0 3px;border-radius:2px;font-size:12px}
 @media(max-width:600px){.body{flex-direction:column}.left{width:100%;border-right:0;border-bottom:1px solid #d4d4d4}.left h2,.nav .more{display:none}.tree{flex:none;max-height:100px;min-height:0;padding-top:4px}.nav{display:flex;overflow-x:auto}.nav button{flex-direction:column;justify-content:center;gap:2px;padding:0 4px;text-align:center;font-size:11px;line-height:12px}.ribbon{height:100px}.stage{padding:4px}.labbar>span:nth-of-type(1){display:none}.status span:not(:last-child){display:none}.wsteps{display:none}.tbar .wc{display:none}.pick{height:100%}.sys .hd{grid-template-columns:auto 1fr}.cols{grid-template-columns:1fr}}
 html,body{max-width:100vw;overflow-x:hidden}
 .where{margin-top:4px;background:#fff3e6;border:1px solid #ff9a3d;color:#7a3a00;border-radius:4px;padding:3px 9px;font-size:12px}
+.lang{font-size:12px;margin:0 4px}.lang a{color:var(--lab);font-weight:600}
 </style></head>
 <body>
 <div class="labbar"><b>📘 Lab Veeam B&amp;R 13.1 · Módulo 4 · Repositorio hardened e inmutabilidad</b><span>Simulación no oficial con datos de <b>ejemplo</b>: no toca ningún servidor real.</span><span class="sp"></span>
 <span class="seg"><button id="bv" onclick="view('vbr')">Consola VBR01</button><button id="bt" onclick="view('term')">Terminal LNX01</button></span>
 <button onclick="clockJump()" title="Herramienta del lab: adelanta el reloj de los dos servidores">🧪 Reloj +8 días</button>
 <button onclick="timeAttack()" title="Simula a un atacante con root que adelanta la hora de LNX01 para que venza la inmutabilidad">🕵 Atacante: hora +30 días</button>
-<button id="gbtn" onclick="S.guide=!S.guide;draw()">Guía</button></div>
+<span class="lang"><b>ES</b> | <a href="en.html">EN</a></span><button id="gbtn" onclick="S.guide=!S.guide;draw()">Guía</button></div>
 <div class="shell"><div class="stage" id="stage"></div><aside class="guide" id="guide"></aside></div>
 <div id="layer"></div>
-<script>
+<script>if(/[?&]lang=en\b/.test(location.search))location.replace('en.html');
+
 /* Lab Veeam · módulo piloto. Datos de ejemplo. Textos de la consola tomados de capturas reales de VBR 13.1.2.57 Community Edition;
    los marcados «aprox.» en la guía del instructor están redactados y pueden diferir. ponytail: un solo archivo para adjuntarlo tal cual a un post. */
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
